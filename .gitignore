@@ -1,0 +1,12 @@
+node_modules/
+workspace/renderer/dist/
+reference/renderer/dist/
+.vite/
+test-results/
+playwright-report/
+blob-report/
+.DS_Store
+*.log
+!logs/rerun.log
+.tmp_*/
+*.tmp

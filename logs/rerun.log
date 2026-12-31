@@ -1,0 +1,14 @@
+CLAW_19146_DETERMINISTIC_CHECK: PASS
+AUDIT PASS | files=62 secrets=0 abspaths=0 sums_verified=true
+REPRO_CHECK PASS | run1_sha256=43ec26cfa8f66090 run2_sha256=43ec26cfa8f66090 identical=true
+WORKSPACE_SMOKE: PASS
+VITEST_REFERENCE: 11 passed, 0 failed (exit_code=0)
+CALIBRATION_ALL_OK: true
+  - workspace: exit_code=1 passed=false expected=false tests_passed=1 tests_failed=10
+  - mutant_direct_rename: exit_code=1 passed=false expected=false tests_passed=7 tests_failed=4
+  - mutant_ui_only_validation: exit_code=1 passed=false expected=false tests_passed=6 tests_failed=5
+  - mutant_no_unicode_nfc: exit_code=1 passed=false expected=false tests_passed=10 tests_failed=1
+  - mutant_no_rollback: exit_code=1 passed=false expected=false tests_passed=7 tests_failed=4
+  - reference: exit_code=0 passed=true expected=true tests_passed=11 tests_failed=0
+  - alt_solution: exit_code=0 passed=true expected=true tests_passed=11 tests_failed=0
+ELECTRON_E2E: PASS | steps=7/7 console_errors=0 page_errors=0 desktop_overflow=false narrow_overflow=false swap_verified=true undo_verified=true theme_persisted=true

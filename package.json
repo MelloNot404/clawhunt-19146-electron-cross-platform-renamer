@@ -1,0 +1,43 @@
+{
+  "name": "clawhunt-19146-electron-cross-platform-renamer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "B5 Cross-Platform Electron Batch File Renamer benchmark package (workspace, reference, alt_solution, mutants, independent verifier, real Electron E2E).",
+  "license": "MIT",
+  "scripts": {
+    "seed": "node scripts/seed_fixtures.mjs",
+    "build:workspace": "vite build --config workspace/renderer/vite.config.mjs",
+    "build:reference": "vite build --config reference/renderer/vite.config.mjs",
+    "build": "npm run build:workspace && npm run build:reference",
+    "typecheck": "tsc --noEmit",
+    "start:workspace": "electron workspace/main/main.cjs",
+    "start:reference": "electron reference/main/main.cjs",
+    "test:smoke": "node workspace/tests/smoke/smoke.test.mjs",
+    "test:unit": "vitest run verifier/cross_platform_rename.test.ts",
+    "test:e2e": "node verifier/run_e2e.mjs",
+    "test:e2e:pw": "playwright test verifier/rename_ui.spec.ts",
+    "calibrate": "node verifier/run_calibration.mjs",
+    "check:repro": "node scripts/verify_repro.mjs",
+    "check:audit": "node scripts/audit_package.mjs",
+    "check:all": "node scripts/run_deterministic_check.mjs",
+    "sbom": "node scripts/generate_sbom.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.52.0",
+    "@types/node": "22.15.3",
+    "@types/react": "18.3.20",
+    "@types/react-dom": "18.3.6",
+    "@vitejs/plugin-react": "4.4.1",
+    "electron": "35.2.0",
+    "typescript": "5.8.3",
+    "vite": "6.3.2",
+    "vitest": "3.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "all_calibrated": true,
+  "total_targets": 7,
+  "targets": [
+    {
+      "name": "workspace",
+      "target": "workspace/main/renamer.mjs",
+      "exit_code": 1,
+      "passed": false,
+      "expected_pass": false,
+      "calibrated": true,
+      "num_passed": 1,
+      "num_failed": 10,
+      "failed_tests": [
+        "1. win32 blocks reserved device names, illegal chars, trailing space/dot, and traversal",
+        "2. win32 blocks segment >255 chars and full path >260 chars",
+        "3. darwin detects Unicode NFC vs NFD target collisions and illegal colon/slash",
+        "4. linux allows case-distinct Foo.txt/foo.txt and CON.txt while blocking slash and exact dupes",
+        "6. two-phase staging swaps A <-> B losslessly with full content integrity",
+        "7. three-way cycle A -> B -> C -> A preserves all three file contents",
+        "8. Main-process executeBatch rejects illegal targets directly (blocks UI-only bypass)",
+        "9. mid-batch injected fault rolls back every file cleanly and reports lock warnings when locked",
+        "10. rollbackBatch reverses A <-> B swap cleanly to exact original hashes",
+        "11. getShortcuts maps Meta/Command on darwin and Ctrl on win32/linux"
+      ]
+    },
+    {
+      "name": "mutant_direct_rename",
+      "target": "mutants/mutant_direct_rename/engine.mjs",
+      "exit_code": 1,
+      "passed": false,
+      "expected_pass": false,
+      "calibrated": true,
+      "num_passed": 7,
+      "num_failed": 4,
+      "failed_tests": [
+        "6. two-phase staging swaps A <-> B losslessly with full content integrity",
+        "7. three-way cycle A -> B -> C -> A preserves all three file contents",
+        "9. mid-batch injected fault rolls back every file cleanly and reports lock warnings when locked",
+        "10. rollbackBatch reverses A <-> B swap cleanly to exact original hashes"
+      ]
+    },
+    {
+      "name": "mutant_ui_only_validation",
+      "target": "mutants/mutant_ui_only_validation/engine.mjs",
+      "exit_code": 1,
+      "passed": false,
+      "expected_pass": false,
+      "calibrated": true,
+      "num_passed": 6,
+      "num_failed": 5,
+      "failed_tests": [
+        "6. two-phase staging swaps A <-> B losslessly with full content integrity",
+        "7. three-way cycle A -> B -> C -> A preserves all three file contents",
+        "8. Main-process executeBatch rejects illegal targets directly (blocks UI-only bypass)",
+        "9. mid-batch injected fault rolls back every file cleanly and reports lock warnings when locked",
+        "10. rollbackBatch reverses A <-> B swap cleanly to exact original hashes"
+      ]
+    },
+    {
+      "name": "mutant_no_unicode_nfc",
+      "target": "mutants/mutant_no_unicode_nfc/engine.mjs",
+      "exit_code": 1,
+      "passed": false,
+      "expected_pass": false,
+      "calibrated": true,
+      "num_passed": 10,
+      "num_failed": 1,
+      "failed_tests": [
+        "3. darwin detects Unicode NFC vs NFD target collisions and illegal colon/slash"
+      ]
+    },
+    {
+      "name": "mutant_no_rollback",
+      "target": "mutants/mutant_no_rollback/engine.mjs",
+      "exit_code": 1,
+      "passed": false,
+      "expected_pass": false,
+      "calibrated": true,
+      "num_passed": 7,
+      "num_failed": 4,
+      "failed_tests": [
+        "6. two-phase staging swaps A <-> B losslessly with full content integrity",
+        "7. three-way cycle A -> B -> C -> A preserves all three file contents",
+        "9. mid-batch injected fault rolls back every file cleanly and reports lock warnings when locked",
+        "10. rollbackBatch reverses A <-> B swap cleanly to exact original hashes"
+      ]
+    },
+    {
+      "name": "reference",
+      "target": "reference/main/renameEngine.mjs",
+      "exit_code": 0,
+      "passed": true,
+      "expected_pass": true,
+      "calibrated": true,
+      "num_passed": 11,
+      "num_failed": 0,
+      "failed_tests": []
+    },
+    {
+      "name": "alt_solution",
+      "target": "alt_solution/src/engine.mjs",
+      "exit_code": 0,
+      "passed": true,
+      "expected_pass": true,
+      "calibrated": true,
+      "num_passed": 11,
+      "num_failed": 0,
+      "failed_tests": []
+    }
+  ]
+}
