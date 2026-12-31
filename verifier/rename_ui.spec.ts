@@ -5,6 +5,7 @@ import path from 'node:path';
 
 test('Real Electron desktop E2E: cross-platform rules, swap, theme persistence, narrow layout & rollback', async () => {
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'claw19146-e2e-'));
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'claw19146-profile-'));
   fs.writeFileSync(path.join(workDir, 'alpha.txt'), 'ALPHA-CONTENT-001', 'utf8');
   fs.writeFileSync(path.join(workDir, 'beta.txt'), 'BETA-CONTENT-002', 'utf8');
 
@@ -20,6 +21,7 @@ test('Real Electron desktop E2E: cross-platform rules, swap, theme persistence, 
       path.resolve(process.cwd(), 'reference/main/main.cjs'),
       `--initial-dir=${workDir}`,
       '--initial-platform=win32',
+      `--user-data-dir=${userDataDir}`,
     ],
     env,
     timeout: 20000,
@@ -93,5 +95,6 @@ test('Real Electron desktop E2E: cross-platform rules, swap, theme persistence, 
   } finally {
     await app.close();
     fs.rmSync(workDir, { recursive: true, force: true });
+    fs.rmSync(userDataDir, { recursive: true, force: true });
   }
 });

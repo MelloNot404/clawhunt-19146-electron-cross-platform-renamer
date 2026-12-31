@@ -12,6 +12,10 @@ function parseArg(prefix) {
 
 const INITIAL_DIR = parseArg('--initial-dir=');
 const INITIAL_PLATFORM = parseArg('--initial-platform=');
+const USER_DATA_DIR = parseArg('--user-data-dir=');
+if (USER_DATA_DIR) {
+  app.setPath('userData', path.resolve(USER_DATA_DIR));
+}
 
 async function loadEngine() {
   engine = await import('./renameEngine.mjs');
